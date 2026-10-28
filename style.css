@@ -180,6 +180,57 @@ ol {
     color: var(--color-secondary);
 }
 
+/* Visit counter (sidebar) */
+.visit-counter {
+    width: 100%;
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.visit-counter[hidden] {
+    display: none;
+}
+
+.visit-counter-label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8f93a3;
+}
+
+.visit-counter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xs);
+}
+
+.visit-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    background: #001d31;
+    border-radius: 6px;
+    padding: 0.6rem 0.7rem;
+}
+
+.visit-value {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-white);
+}
+
+.visit-name {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #bec6e0;
+}
+
 /* Tabs (from Tabs.module.css) */
 .tabs-container {
     display: flex;

@@ -1,0 +1,11 @@
+name = "ailiev-counter"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://ailiev.com,https://www.ailiev.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ailiev-counter"
+database_id = "5446b9eb-e68c-47c4-971c-9c7289988cac"

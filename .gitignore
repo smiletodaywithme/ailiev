@@ -1,0 +1,5 @@
+.DS_Store
+counter-worker/node_modules/
+counter-worker/.wrangler/
+counter-worker/.dev.vars
+counter-worker/.env

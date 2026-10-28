@@ -430,6 +430,23 @@ document.addEventListener('DOMContentLoaded', () => {
         node.textContent = awardTotal;
     });
 
+    // Visit counter: Cloudflare Worker in counter-worker/. The block stays hidden until COUNTER_URL is set.
+    // Only the live site records visits; local copies just read the numbers.
+    const COUNTER_URL = 'https://ailiev-counter.ailiev-counter.workers.dev/';
+    const visitCounter = document.querySelector('.visit-counter');
+    if (COUNTER_URL && visitCounter) {
+        const isLiveSite = ['ailiev.com', 'www.ailiev.com'].includes(location.hostname);
+        fetch(COUNTER_URL, { method: isLiveSite ? 'POST' : 'GET' })
+            .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
+            .then(stats => {
+                visitCounter.querySelectorAll('[data-visits]').forEach(node => {
+                    node.textContent = Number(stats[node.dataset.visits] || 0).toLocaleString('en-US');
+                });
+                visitCounter.hidden = false;
+            })
+            .catch(() => { /* counter is optional; keep it hidden on errors */ });
+    }
+
     // Tab Switching Logic
     const tabs = document.querySelectorAll('.tab');
     const sections = document.querySelectorAll('.section-container');
