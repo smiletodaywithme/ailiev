@@ -310,8 +310,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const expStats = {
         years: new Date().getFullYear() - 1999,
-        current: document.querySelectorAll('.exp-item.is-current').length,
-        total: expItems.length,
+        academic: (expCounts.academic || 0) + (expCounts.research || 0),
+        industry: expCounts.industry || 0,
     };
     document.querySelectorAll('[data-exp]').forEach(el => {
         el.textContent = expStats[el.dataset.exp];
